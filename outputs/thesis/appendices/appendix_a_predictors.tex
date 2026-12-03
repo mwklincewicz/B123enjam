@@ -1,0 +1,56 @@
+{ootnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\caption{All 37 conceptual predictors in authoritative order. The final RF uses 39 inputs: 36 numeric variables and three search-engine indicators. Numeric missing values are median-imputed within training folds; engine missing values use the training mode. RF inputs are not standardized. No SERP-percentile features are included.}\label{tab:appendix_a_predictors} \\
+\toprule
+Predictor & Group & Representation & Transformation & Description \\
+\midrule
+\endfirsthead
+\toprule
+Predictor & Group & Representation & Transformation & Description \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+https & Technical indicators & absolute; binary & As supplied & HTTPS indicator supplied by the SEO analysis. \\
+robots\_txt & Technical indicators & absolute; binary & Invalid values to missing & Valid robots.txt indicator; values outside 0/1 are missing. \\
+sitemap & Technical indicators & absolute; binary & As supplied & Sitemap indicator supplied by the SEO analysis. \\
+viewport & Technical indicators & absolute; binary & As supplied & Viewport metadata indicator. \\
+wordpress & Technical indicators & absolute; binary & As supplied & WordPress detection indicator. \\
+h1\_present & Technical indicators & absolute; binary & 1 if h1 $>$ 0 & Presence of an H1 heading; missing source remains missing. \\
+canonical\_present & Technical indicators & absolute; binary & 1 if canonical $>$ 0 & Presence of a canonical element; missing source remains missing. \\
+log\_external\_link\_count & Links and performance & log\_transformed; continuous & ln(1 + count) & External link count; negative source values are missing. \\
+log\_internal\_link\_count & Links and performance & log\_transformed; continuous & ln(1 + count) & Internal link count; negative source values are missing. \\
+log\_nofollow & Links and performance & log\_transformed; continuous & ln(1 + count) & Nofollow count; negative source values are missing. \\
+log\_loading\_time & Links and performance & log\_transformed; continuous & ln(1 + time) & Recorded loading time; negative values are missing. Units are undocumented. \\
+log\_url\_length & Links and performance & log\_transformed; continuous & ln(1 + length) & Recorded URL length; negative source values are missing. \\
+content\_length\_score & Retained SEO scores & absolute; numeric score & As supplied & Dataset-provided content-length score; scoring formula is not recorded here. \\
+link\_quality\_score & Retained SEO scores & absolute; numeric score & As supplied & Dataset-provided link-quality score; scoring formula is not recorded here. \\
+navigation\_score & Retained SEO scores & absolute; numeric score & As supplied & Dataset-provided navigation score; scoring formula is not recorded here. \\
+analytics\_tool\_count & Technology tools & absolute; count & Count unique parsed items & Number of distinct tools in tools\_analytics; absent/invalid lists become empty. \\
+ads\_tool\_count & Technology tools & absolute; count & Count unique parsed items & Number of distinct tools in tools\_ads; absent/invalid lists become empty. \\
+seo\_tool\_count & Technology tools & absolute; count & Count unique parsed items & Number of distinct tools in tools\_seo; absent/invalid lists become empty. \\
+micros\_count & Structured data & absolute; count & Count unique parsed items & Number of distinct annotations in micros; absent/invalid lists become empty. \\
+has\_json\_ld & Structured data & absolute; binary & Case-insensitive substring & Any parsed micros item contains json-ld. \\
+has\_schema\_org & Structured data & absolute; binary & Case-insensitive substring & Any parsed micros item contains schema.org. \\
+has\_rel\_license & Structured data & absolute; binary & Case-insensitive exact match & Parsed micros contains rel-license. \\
+url\_path\_depth & URL structure & absolute; count & Parse URL path & Number of nonempty slash-separated path segments. \\
+url\_parameter\_count & URL structure & absolute; count & Parse query pairs & Number of URL query pairs, retaining blank values and repeated keys. \\
+url\_digit\_count & URL structure & absolute; count & Count digit characters & Number of digit characters across the full URL string. \\
+url\_slug\_length & URL structure & absolute; count & Length of final path segment & Character count of the last nonempty path segment; zero for an empty path. \\
+url\_is\_homepage & URL structure & absolute; binary & 1 if path has no segments & URL has no nonempty path segments, irrespective of query parameters. \\
+is\_social\_platform & URL structure & absolute; binary & Match fixed domain list & Domain or subdomain matches Instagram, Facebook, TikTok, YouTube/youtu.be, Twitter/X, LinkedIn, Pinterest or Reddit. \\
+page\_title\_length & Title and description & absolute; count & Character count; missing to empty & Length of title\_text; a missing value yields zero. \\
+meta\_description\_length & Title and description & absolute; count & Character count; missing to empty & Length of description\_text; a missing value yields zero. \\
+keyword\_in\_url & Keyword locations & absolute; binary & Parsed exact label match & Keyword in URL label in keyword\_optimization\_reasons, ignoring case. \\
+keyword\_in\_title & Keyword locations & absolute; binary & Parsed exact label match & Keyword in title label in keyword\_optimization\_reasons, ignoring case. \\
+keyword\_in\_description & Keyword locations & absolute; binary & Parsed exact label match & Keyword in description label in keyword\_optimization\_reasons, ignoring case. \\
+keyword\_in\_headers & Keyword locations & absolute; binary & Parsed exact label match & Keyword in headers label in keyword\_optimization\_reasons, ignoring case. \\
+og\_tag\_count & Social metadata & absolute; count & Count unique stripped strings & Distinct nonmissing items in social\_tags.og\_tags; absent/invalid lists become empty. \\
+twitter\_tag\_count & Social metadata & absolute; count & Count unique stripped strings & Distinct nonmissing items in social\_tags.twitter\_tags; absent/invalid lists become empty. \\
+searchengine & Search-engine context & categorical; categorical & One-hot encoding & Google\_DE, Bing\_DE or DuckDuckGo\_DE; three indicators in the final Random Forest. \\
+\end{longtable}
+}

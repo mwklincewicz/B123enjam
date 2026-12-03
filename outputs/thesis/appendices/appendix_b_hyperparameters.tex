@@ -1,0 +1,36 @@
+{ootnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\caption{Final selected hyperparameters from locked parameters. None for max\_samples means all training observations are available to bootstrap sampling. Saved tuning candidates do not establish a complete grid; no grid is inferred.}\label{tab:appendix_b_hyperparameters} \\
+\toprule
+Model & Parameter & Selected value \\
+\midrule
+\endfirsthead
+\toprule
+Model & Parameter & Selected value \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Random Forest & n\_estimators & 400 \\
+Random Forest & max\_depth & 30 \\
+Random Forest & min\_samples\_split & 2 \\
+Random Forest & min\_samples\_leaf & 3 \\
+Random Forest & max\_features & 0.2 \\
+Random Forest & max\_samples & None \\
+Random Forest & class\_weight & balanced \\
+XGBoost & n\_estimators & 700 \\
+XGBoost & max\_depth & 9 \\
+XGBoost & learning\_rate & 0.02 \\
+XGBoost & min\_child\_weight & 1 \\
+XGBoost & gamma & 0.0 \\
+XGBoost & subsample & 0.75 \\
+XGBoost & colsample\_bytree & 1.0 \\
+XGBoost & reg\_alpha & 0.0 \\
+XGBoost & reg\_lambda & 20.0 \\
+XGBoost & scale\_pos\_weight & 3.0 \\
+\end{longtable}
+}

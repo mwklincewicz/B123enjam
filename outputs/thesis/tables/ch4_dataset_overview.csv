@@ -1,0 +1,6 @@
+Sample,Observations,Unique queries,Top-5 prevalence
+Original,"87,201","1,519",0.2524
+Final cleaned,"85,872","1,519",0.2528
+Training data,"68,667","1,215",0.2527
+Test data,"17,205",304,0.2531
+Excluded/unusable,"1,329",--,--

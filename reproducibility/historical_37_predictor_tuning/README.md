@@ -1,0 +1,7 @@
+# Historical 37-predictor tuning implementation
+
+[`final_37_predictor_tuning.py`](./final_37_predictor_tuning.py) is an adapted copy of Git blob `8babad97f70a1e3058c78020e8ffc0ae8a3ae31e` (`8babad9`). The blob was recoverable from the local Git object database but is not referenced by the current branch. Terminology and output labels were updated; the tuning procedure remains the same. This script documents the original 37-predictor Random Forest and XGBoost tuning procedure and is preserved for methodology review.
+
+The archived script defines the full discrete search spaces and uses `ParameterSampler` to draw 19 Random Forest configurations with seed 42 and 24 XGBoost configurations with seed 43. It adds one previous-best reference configuration per model, yielding 20 and 25 evaluated configurations. Selection sorts mean cross-validated PR-AUC first and mean ROC-AUC second. Its original output directory was `outputs/final_37_tuned_model/`.
+
+The evaluated configurations and scores are retained in [`rf_tuning_results.csv`](../../outputs/final_model/tuning/rf_tuning_results.csv) and [`xgb_tuning_results.csv`](../../outputs/final_model/tuning/xgb_tuning_results.csv). The selected settings are recorded in [`locked_parameters.json`](../../outputs/final_model/locked_parameters.json). The current [`main.py`](../../main.py) uses those locked settings to reproduce the final model comparison and does not run hyperparameter tuning. The current [`rq_analysis.py`](../../rq_analysis.py) performs the research-question analyses without tuning.

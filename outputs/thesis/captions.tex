@@ -1,0 +1,96 @@
+% Requires graphicx. Paths assume compilation from the project root.
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/ch4_class_distribution.pdf}
+\caption{Class distribution of the final cleaned dataset (positions 1--5 versus 6--20). Counts recover the locked overall prevalence exactly.}\label{fig:ch4_class_distribution}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/ch4_engine_distribution.pdf}
+\caption{Search-engine counts and Top-5 prevalence in the final cleaned dataset. Counts combine stored training and test aggregates; this figure replaces the raw-sample engine-count and engine-class plots.}\label{fig:ch4_engine_distribution}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/rq1_category_performance.pdf}
+\caption{Random Forest category-only specifications: four separate category models and their combined specification. Bars show training-data grouped five-fold CV mean PR-AUC; error bars are the stored fold SDs. These broad category scores are separate from the final 37-predictor model.}\label{fig:rq1_category_performance}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/rq1_category_importance.pdf}
+\caption{Permutation importance in the combined four-category model, separate from the final predictor set. Error bars are stored sample SDs across validation-fold/permutation-repeat values, not confidence intervals. Permutation importance describes predictive contribution, not causality. All importances use training-data validation folds.}\label{fig:rq1_category_importance}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/rq4_top15_features.pdf}
+\caption{Permutation importance of the final Random Forest's top 15 conceptual predictors. Error bars are stored sample SDs across validation-fold/permutation-repeat values, not confidence intervals. Permutation importance describes predictive contribution, not causality. All importances use training-data validation folds.}\label{fig:rq4_top15_features}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/rq4_all_feature_groups.pdf}
+\caption{Joint within-group permutation importance. Group importance is not the sum of individual importances. Error bars are stored sample SDs across validation-fold/permutation-repeat values, not confidence intervals. Permutation importance describes predictive contribution, not causality. All importances use training-data validation folds.}\label{fig:rq4_all_feature_groups}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/rq5_engine_importance_heatmap.pdf}
+\caption{Training-data validation-fold permutation importance of the same 15 non-engine predictors, selected and ordered by pooled importance. Columns evaluate the pooled model within each engine; no engine-specific refitting. Search engine is omitted because it is constant within each subset. Shared color scale; predictive contribution is not a causal effect.}\label{fig:rq5_engine_importance_heatmap}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/rf_test_confusion_matrix.pdf}
+\caption{Saved final Random Forest test-data confusion matrix at threshold 0.50, n = 17,205. Rows are actual classes; columns are predicted classes.}\label{fig:rf_test_confusion_matrix}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/eda_final_distributions_1.pdf}
+\caption{Final cleaned-sample distributions of final conceptual numeric predictors before model imputation; logarithms are the existing ln(1+x) representations. Missing values are omitted. No model is fitted.}\label{fig:eda_final_distributions_1}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/eda_final_distributions_2.pdf}
+\caption{Final cleaned-sample distributions of final conceptual numeric predictors before model imputation; logarithms are the existing ln(1+x) representations. Missing values are omitted. No model is fitted.}\label{fig:eda_final_distributions_2}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/eda_final_distributions_3.pdf}
+\caption{Final cleaned-sample distributions of final conceptual numeric predictors before model imputation; logarithms are the existing ln(1+x) representations. Missing values are omitted. No model is fitted.}\label{fig:eda_final_distributions_3}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/eda_final_distributions_4.pdf}
+\caption{Final cleaned-sample distributions of final conceptual numeric predictors before model imputation; logarithms are the existing ln(1+x) representations. Missing values are omitted. No model is fitted.}\label{fig:eda_final_distributions_4}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\textwidth]{outputs/thesis/figures/eda_final_pearson_correlations.pdf}
+\caption{Pearson pairwise-complete correlations in the final cleaned sample for the 36 numeric conceptual predictors and Top-5 target. The categorical engine predictor is represented in the engine distribution figure. Descriptive associations only; missing values are not imputed. Undefined correlations remain blank.}\label{fig:eda_final_pearson_correlations}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\textwidth]{outputs/thesis/figures/eda_final_spearman_correlations.pdf}
+\caption{Spearman pairwise-complete correlations in the final cleaned sample for the 36 numeric conceptual predictors and Top-5 target. The categorical engine predictor is represented in the engine distribution figure. Descriptive associations only; missing values are not imputed. Undefined correlations remain blank.}\label{fig:eda_final_spearman_correlations}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/eda_final_feature_target_differences.pdf}
+\caption{Twelve largest absolute standardized mean differences among final numeric predictors in the full cleaned sample, using the original EDA pooled within-class sample-SD formula. Descriptive associations are not model importance or causal effects.}\label{fig:eda_final_feature_target_differences}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{outputs/thesis/figures/eda_final_results_per_query.pdf}
+\caption{Number of retained observations per query--engine group after the existing final cleaning. Boxplots show medians, quartiles, 1.5-IQR whiskers and outliers. This is a descriptive recount, not a new data split.}\label{fig:eda_final_results_per_query}
+\end{figure}

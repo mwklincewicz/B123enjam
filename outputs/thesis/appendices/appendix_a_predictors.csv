@@ -1,0 +1,38 @@
+Predictor,Group,Representation,Transformation,Description
+https,Technical indicators,absolute; binary,As supplied,HTTPS indicator supplied by the SEO analysis.
+robots_txt,Technical indicators,absolute; binary,Invalid values to missing,Valid robots.txt indicator; values outside 0/1 are missing.
+sitemap,Technical indicators,absolute; binary,As supplied,Sitemap indicator supplied by the SEO analysis.
+viewport,Technical indicators,absolute; binary,As supplied,Viewport metadata indicator.
+wordpress,Technical indicators,absolute; binary,As supplied,WordPress detection indicator.
+h1_present,Technical indicators,absolute; binary,1 if h1 > 0,Presence of an H1 heading; missing source remains missing.
+canonical_present,Technical indicators,absolute; binary,1 if canonical > 0,Presence of a canonical element; missing source remains missing.
+log_external_link_count,Links and performance,log_transformed; continuous,ln(1 + count),External link count; negative source values are missing.
+log_internal_link_count,Links and performance,log_transformed; continuous,ln(1 + count),Internal link count; negative source values are missing.
+log_nofollow,Links and performance,log_transformed; continuous,ln(1 + count),Nofollow count; negative source values are missing.
+log_loading_time,Links and performance,log_transformed; continuous,ln(1 + time),Recorded loading time; negative values are missing. Units are undocumented.
+log_url_length,Links and performance,log_transformed; continuous,ln(1 + length),Recorded URL length; negative source values are missing.
+content_length_score,Retained SEO scores,absolute; numeric score,As supplied,Dataset-provided content-length score; scoring formula is not recorded here.
+link_quality_score,Retained SEO scores,absolute; numeric score,As supplied,Dataset-provided link-quality score; scoring formula is not recorded here.
+navigation_score,Retained SEO scores,absolute; numeric score,As supplied,Dataset-provided navigation score; scoring formula is not recorded here.
+analytics_tool_count,Technology tools,absolute; count,Count unique parsed items,Number of distinct tools in tools_analytics; absent/invalid lists become empty.
+ads_tool_count,Technology tools,absolute; count,Count unique parsed items,Number of distinct tools in tools_ads; absent/invalid lists become empty.
+seo_tool_count,Technology tools,absolute; count,Count unique parsed items,Number of distinct tools in tools_seo; absent/invalid lists become empty.
+micros_count,Structured data,absolute; count,Count unique parsed items,Number of distinct annotations in micros; absent/invalid lists become empty.
+has_json_ld,Structured data,absolute; binary,Case-insensitive substring,Any parsed micros item contains json-ld.
+has_schema_org,Structured data,absolute; binary,Case-insensitive substring,Any parsed micros item contains schema.org.
+has_rel_license,Structured data,absolute; binary,Case-insensitive exact match,Parsed micros contains rel-license.
+url_path_depth,URL structure,absolute; count,Parse URL path,Number of nonempty slash-separated path segments.
+url_parameter_count,URL structure,absolute; count,Parse query pairs,"Number of URL query pairs, retaining blank values and repeated keys."
+url_digit_count,URL structure,absolute; count,Count digit characters,Number of digit characters across the full URL string.
+url_slug_length,URL structure,absolute; count,Length of final path segment,Character count of the last nonempty path segment; zero for an empty path.
+url_is_homepage,URL structure,absolute; binary,1 if path has no segments,"URL has no nonempty path segments, irrespective of query parameters."
+is_social_platform,URL structure,absolute; binary,Match fixed domain list,"Domain or subdomain matches Instagram, Facebook, TikTok, YouTube/youtu.be, Twitter/X, LinkedIn, Pinterest or Reddit."
+page_title_length,Title and description,absolute; count,Character count; missing to empty,Length of title_text; a missing value yields zero.
+meta_description_length,Title and description,absolute; count,Character count; missing to empty,Length of description_text; a missing value yields zero.
+keyword_in_url,Keyword locations,absolute; binary,Parsed exact label match,"Keyword in URL label in keyword_optimization_reasons, ignoring case."
+keyword_in_title,Keyword locations,absolute; binary,Parsed exact label match,"Keyword in title label in keyword_optimization_reasons, ignoring case."
+keyword_in_description,Keyword locations,absolute; binary,Parsed exact label match,"Keyword in description label in keyword_optimization_reasons, ignoring case."
+keyword_in_headers,Keyword locations,absolute; binary,Parsed exact label match,"Keyword in headers label in keyword_optimization_reasons, ignoring case."
+og_tag_count,Social metadata,absolute; count,Count unique stripped strings,Distinct nonmissing items in social_tags.og_tags; absent/invalid lists become empty.
+twitter_tag_count,Social metadata,absolute; count,Count unique stripped strings,Distinct nonmissing items in social_tags.twitter_tags; absent/invalid lists become empty.
+searchengine,Search-engine context,categorical; categorical,One-hot encoding,"Google_DE, Bing_DE or DuckDuckGo_DE; three indicators in the final Random Forest."

@@ -1,0 +1,18 @@
+Model,Parameter,Selected value
+Random Forest,n_estimators,400
+Random Forest,max_depth,30
+Random Forest,min_samples_split,2
+Random Forest,min_samples_leaf,3
+Random Forest,max_features,0.2
+Random Forest,max_samples,None
+Random Forest,class_weight,balanced
+XGBoost,n_estimators,700
+XGBoost,max_depth,9
+XGBoost,learning_rate,0.02
+XGBoost,min_child_weight,1
+XGBoost,gamma,0.0
+XGBoost,subsample,0.75
+XGBoost,colsample_bytree,1.0
+XGBoost,reg_alpha,0.0
+XGBoost,reg_lambda,20.0
+XGBoost,scale_pos_weight,3.0

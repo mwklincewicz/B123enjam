@@ -1,0 +1,43 @@
+PRE-IMPLEMENTATION AUDIT AND EXPORT POLICY
+Final counts: 87,201 raw; 85,872 cleaned; 1,329 unusable; 1,519 cleaned queries.
+Locked split: training data 68,667 rows / 1,215 queries; test data 17,205 / 304; no query overlap.
+The original eda/tables/dataset_overview.csv is a variable inventory, not a sample-flow table.
+
+Existing numerical results reused directly:
+- RQ1 category performance and category permutation importance.
+- RQ2/RQ3 comparison and RF training/test metrics.
+- RQ4 individual and ten-group permutation importance.
+- RQ5 grouped-CV engine metrics, test metrics and engine importance.
+- Saved final RF test confusion matrix and predictions.
+- Authoritative 37-row feature list, 39 transformed names and selected parameters.
+
+Existing EDA requiring replacement for final-sample/final-feature claims:
+- target_distribution.png: raw sample; ch4_class_distribution replaces it.
+- search_engine_distribution.png and target_distribution_by_engine.png: raw sample;
+  both are covered by ch4_engine_distribution, with counts and class prevalence.
+- results_per_query_by_engine.png: raw sample; eda_final_results_per_query replaces it.
+- numeric_distributions_page_1..4.png: outdated predictor set; four final-feature pages.
+- feature_target_differences.png: outdated predictor set; final-feature replacement.
+- pearson_correlation_heatmap.png and spearman_correlation_heatmap.png: outdated
+  predictor set; final numeric-feature replacements (engine is categorical).
+All original EDA files remain untouched. Broad RQ1 scores are explicitly separate
+from the final predictor set, which contains no SERP-percentile features.
+
+No frozen cleaned/engineered CSV exists. Only descriptive EDA calls existing
+load_raw_data, clean_data and engineer_features functions from main.py. No prepare_data,
+splitting, training, prediction, tuning, fitted preprocessing or importance estimation runs.
+Existing test predictions are used only to verify the saved test metrics/matrix.
+The full cleaned sample is used for descriptive EDA; no claim that this is training-only.
+Histograms omit missing values; correlations are pairwise-complete; no new imputation.
+
+Rendering: serif font, vector PDF and 300-DPI PNG. Figures' CSVs contain the exact
+plotted data; captions.tex supplies LaTeX figure environments and methodological captions.
+Tables use booktabs without vertical rules; Appendix A/B use multipage longtable.
+LaTeX preamble: \usepackage{booktabs,longtable,array,graphicx}.
+Include table .tex files with \input; appendix tables already have captions.
+Figure paths in captions.tex are relative to the project root; adjust for your thesis.
+Appendix A is best placed in a landscape page (e.g. pdflscape) for readable columns.
+Large correlation figures are best used on landscape/full-page appendix pages.
+
+Repeated execution refreshes only presentation files in outputs/thesis/.
+Existing modeling scripts, data and numerical analysis outputs are never written.

@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Random Forest training-data CV (mean $\pm$ SD) and test-data metrics (single evaluation; no CV SD).}\label{tab:rq2_rf_training_vs_test}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Evaluation & PR-AUC & ROC-AUC & F1 & Balanced accuracy & Precision & Recall \\
+\midrule
+Training data (grouped CV) & 0.5105 $\pm$ 0.0085 & 0.6981 $\pm$ 0.0051 & 0.4483 $\pm$ 0.0099 & 0.6352 $\pm$ 0.0054 & 0.5129 $\pm$ 0.0073 & 0.3983 $\pm$ 0.0135 \\
+Test data & 0.5108 & 0.6983 & 0.4514 & 0.6360 & 0.4997 & 0.4116 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

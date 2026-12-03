@@ -1,0 +1,321 @@
+PASS: 312 checks; 16 PDF/PNG figure pairs; 6 LaTeX tables.
+
+LIMITATIONS / METHODOLOGICAL NOTES
+- RQ1 performance fold-level results are not saved: its mean/SD values are used as stored; they cannot be independently reaggregated.
+- No complete tuning-grid definition found. Evaluated candidate records are not treated as a Cartesian search grid.
+- Raw loading-time units and the detailed formulas for retained supplied SEO scores are undocumented in the inspected files.
+- No LaTeX engine is installed on PATH: table sources are exported but their compiled page layout has not been verified.
+
+CHECKS
+PASS Exactly 37 distinct conceptual predictors
+PASS Authoritative feature list matches summary and documented definitions
+PASS No SERP-percentile predictors in the final list
+PASS Ten groups agree across locked JSON sources
+PASS All predictor groups match the authoritative CSV
+PASS 36 numeric predictors plus three engine indicators = 39 transformed inputs
+PASS Locked observation counts reconcile
+PASS Locked query counts and zero overlap reconcile
+PASS RQ3 duplicate agrees with final model comparison
+PASS random_forest: five distinct stored CV folds
+PASS random_forest/pr_auc: stored CV mean and SD
+PASS random_forest/roc_auc: stored CV mean and SD
+PASS random_forest/f1: stored CV mean and SD
+PASS random_forest/balanced_accuracy: stored CV mean and SD
+PASS random_forest/precision: stored CV mean and SD
+PASS random_forest/recall: stored CV mean and SD
+PASS xgboost: five distinct stored CV folds
+PASS xgboost/pr_auc: stored CV mean and SD
+PASS xgboost/roc_auc: stored CV mean and SD
+PASS xgboost/f1: stored CV mean and SD
+PASS xgboost/balanced_accuracy: stored CV mean and SD
+PASS xgboost/precision: stored CV mean and SD
+PASS xgboost/recall: stored CV mean and SD
+PASS logistic_regression: five distinct stored CV folds
+PASS logistic_regression/pr_auc: stored CV mean and SD
+PASS logistic_regression/roc_auc: stored CV mean and SD
+PASS logistic_regression/f1: stored CV mean and SD
+PASS logistic_regression/balanced_accuracy: stored CV mean and SD
+PASS logistic_regression/precision: stored CV mean and SD
+PASS logistic_regression/recall: stored CV mean and SD
+PASS dummy: five distinct stored CV folds
+PASS dummy/pr_auc: stored CV mean and SD
+PASS dummy/roc_auc: stored CV mean and SD
+PASS dummy/f1: stored CV mean and SD
+PASS dummy/balanced_accuracy: stored CV mean and SD
+PASS dummy/precision: stored CV mean and SD
+PASS dummy/recall: stored CV mean and SD
+PASS RF/pr_auc: summary CV mean
+PASS RF/pr_auc: summary CV SD
+PASS RQ2/pr_auc: CV
+PASS RQ2/pr_auc: test data
+PASS RF/roc_auc: summary CV mean
+PASS RF/roc_auc: summary CV SD
+PASS RQ2/roc_auc: CV
+PASS RQ2/roc_auc: test data
+PASS RF/f1: summary CV mean
+PASS RF/f1: summary CV SD
+PASS RQ2/f1: CV
+PASS RQ2/f1: test data
+PASS RF/balanced_accuracy: summary CV mean
+PASS RF/balanced_accuracy: summary CV SD
+PASS RQ2/balanced_accuracy: CV
+PASS RQ2/balanced_accuracy: test data
+PASS RF/precision: summary CV mean
+PASS RF/precision: summary CV SD
+PASS RQ2/precision: CV
+PASS RQ2/precision: test data
+PASS RF/recall: summary CV mean
+PASS RF/recall: summary CV SD
+PASS RQ2/recall: CV
+PASS RQ2/recall: test data
+PASS RQ2: stored PR-AUC SD
+PASS random_forest: locked parameters agree
+PASS random_forest: selected parameters occur once in tuning records
+PASS random_forest/pr_auc_mean: selected tuning record agrees
+PASS random_forest/pr_auc_std: selected tuning record agrees
+PASS random_forest/roc_auc_mean: selected tuning record agrees
+PASS random_forest/roc_auc_std: selected tuning record agrees
+PASS random_forest/f1_mean: selected tuning record agrees
+PASS random_forest/f1_std: selected tuning record agrees
+PASS random_forest/balanced_accuracy_mean: selected tuning record agrees
+PASS random_forest/balanced_accuracy_std: selected tuning record agrees
+PASS random_forest/precision_mean: selected tuning record agrees
+PASS random_forest/precision_std: selected tuning record agrees
+PASS random_forest/recall_mean: selected tuning record agrees
+PASS random_forest/recall_std: selected tuning record agrees
+PASS xgboost: locked parameters agree
+PASS xgboost: selected parameters occur once in tuning records
+PASS xgboost/pr_auc_mean: selected tuning record agrees
+PASS xgboost/pr_auc_std: selected tuning record agrees
+PASS xgboost/roc_auc_mean: selected tuning record agrees
+PASS xgboost/roc_auc_std: selected tuning record agrees
+PASS xgboost/f1_mean: selected tuning record agrees
+PASS xgboost/f1_std: selected tuning record agrees
+PASS xgboost/balanced_accuracy_mean: selected tuning record agrees
+PASS xgboost/balanced_accuracy_std: selected tuning record agrees
+PASS xgboost/precision_mean: selected tuning record agrees
+PASS xgboost/precision_std: selected tuning record agrees
+PASS xgboost/recall_mean: selected tuning record agrees
+PASS xgboost/recall_std: selected tuning record agrees
+PASS rq1_category_importance: stored importance means and SDs agree with fold/repeat records
+PASS rq1_category_importance: five folds with equal repeat counts per item
+PASS rq4_feature_importance: stored importance means and SDs agree with fold/repeat records
+PASS rq4_feature_importance: five folds with equal repeat counts per item
+PASS rq4_feature_group_importance: stored importance means and SDs agree with fold/repeat records
+PASS rq4_feature_group_importance: five folds with equal repeat counts per item
+PASS rq5_feature_importance_by_engine: stored importance means and SDs agree with fold/repeat records
+PASS rq5_feature_importance_by_engine: five folds with equal repeat counts per item
+PASS RQ4 importance covers final predictors only
+PASS RQ4 importance covers all ten groups
+PASS RQ1 covers four broad categories
+PASS RQ1 has four separate and one combined specification
+PASS Google_DE: importance contains all 36 varying final predictors
+PASS Bing_DE: importance contains all 36 varying final predictors
+PASS DuckDuckGo_DE: importance contains all 36 varying final predictors
+PASS Bing_DE: five grouped CV folds
+PASS Bing_DE/pr_auc: CV mean and SD
+PASS Bing_DE/roc_auc: CV mean and SD
+PASS Bing_DE/f1: CV mean and SD
+PASS Bing_DE/balanced_accuracy: CV mean and SD
+PASS Bing_DE/precision: CV mean and SD
+PASS Bing_DE/recall: CV mean and SD
+PASS DuckDuckGo_DE: five grouped CV folds
+PASS DuckDuckGo_DE/pr_auc: CV mean and SD
+PASS DuckDuckGo_DE/roc_auc: CV mean and SD
+PASS DuckDuckGo_DE/f1: CV mean and SD
+PASS DuckDuckGo_DE/balanced_accuracy: CV mean and SD
+PASS DuckDuckGo_DE/precision: CV mean and SD
+PASS DuckDuckGo_DE/recall: CV mean and SD
+PASS Google_DE: five grouped CV folds
+PASS Google_DE/pr_auc: CV mean and SD
+PASS Google_DE/roc_auc: CV mean and SD
+PASS Google_DE/f1: CV mean and SD
+PASS Google_DE/balanced_accuracy: CV mean and SD
+PASS Google_DE/precision: CV mean and SD
+PASS Google_DE/recall: CV mean and SD
+PASS Google_DE: training counts from stored folds
+PASS Google_DE: training prevalence
+PASS Bing_DE: training counts from stored folds
+PASS Bing_DE: training prevalence
+PASS DuckDuckGo_DE: training counts from stored folds
+PASS DuckDuckGo_DE: training prevalence
+PASS Google_DE: integer Top-5 count recovered from stored prevalence
+PASS Bing_DE: integer Top-5 count recovered from stored prevalence
+PASS DuckDuckGo_DE: integer Top-5 count recovered from stored prevalence
+PASS Engine counts sum to final cleaned sample
+PASS Engine counts recover final Top-5 prevalence
+PASS Stored predictions match test sample size
+PASS Prediction IDs unique and labels binary
+PASS Stored test classes match stored probabilities and threshold
+PASS Stored test confusion matrix matches saved predictions
+PASS overall/pr_auc: verify saved test metrics against saved predictions
+PASS overall/roc_auc: verify saved test metrics against saved predictions
+PASS overall/f1: verify saved test metrics against saved predictions
+PASS overall/balanced_accuracy: verify saved test metrics against saved predictions
+PASS overall/precision: verify saved test metrics against saved predictions
+PASS overall/recall: verify saved test metrics against saved predictions
+PASS Google_DE/pr_auc: verify saved test metrics against saved predictions
+PASS Google_DE/roc_auc: verify saved test metrics against saved predictions
+PASS Google_DE/f1: verify saved test metrics against saved predictions
+PASS Google_DE/balanced_accuracy: verify saved test metrics against saved predictions
+PASS Google_DE/precision: verify saved test metrics against saved predictions
+PASS Google_DE/recall: verify saved test metrics against saved predictions
+PASS Google_DE: test count and prevalence
+PASS Bing_DE/pr_auc: verify saved test metrics against saved predictions
+PASS Bing_DE/roc_auc: verify saved test metrics against saved predictions
+PASS Bing_DE/f1: verify saved test metrics against saved predictions
+PASS Bing_DE/balanced_accuracy: verify saved test metrics against saved predictions
+PASS Bing_DE/precision: verify saved test metrics against saved predictions
+PASS Bing_DE/recall: verify saved test metrics against saved predictions
+PASS Bing_DE: test count and prevalence
+PASS DuckDuckGo_DE/pr_auc: verify saved test metrics against saved predictions
+PASS DuckDuckGo_DE/roc_auc: verify saved test metrics against saved predictions
+PASS DuckDuckGo_DE/f1: verify saved test metrics against saved predictions
+PASS DuckDuckGo_DE/balanced_accuracy: verify saved test metrics against saved predictions
+PASS DuckDuckGo_DE/precision: verify saved test metrics against saved predictions
+PASS DuckDuckGo_DE/recall: verify saved test metrics against saved predictions
+PASS DuckDuckGo_DE: test count and prevalence
+PASS Unchanged existing cleaning reproduces rows_raw
+PASS Unchanged existing cleaning reproduces rows_status_excluded
+PASS Unchanged existing cleaning reproduces rows_status_error
+PASS Unchanged existing cleaning reproduces rows_removed_unusable
+PASS Unchanged existing cleaning reproduces rows_usable
+PASS Unchanged existing cleaning reproduces queries_usable
+PASS Unchanged existing cleaning reproduces top5_prevalence
+PASS Existing feature extraction agrees with authoritative final list
+PASS Descriptive feature extraction preserves final rows
+PASS ch4_dataset_overview: formatted CSV round-trip
+PASS ch4_dataset_overview: booktabs without vertical rules
+PASS appendix_a_predictors: formatted CSV round-trip
+PASS appendix_a_predictors: booktabs without vertical rules
+PASS appendix_b_hyperparameters: formatted CSV round-trip
+PASS appendix_b_hyperparameters: booktabs without vertical rules
+PASS rq2_rq3_model_comparison: formatted CSV round-trip
+PASS rq2_rq3_model_comparison: booktabs without vertical rules
+PASS rq2_rf_training_vs_test: formatted CSV round-trip
+PASS rq2_rf_training_vs_test: booktabs without vertical rules
+PASS rq5_engine_performance: formatted CSV round-trip
+PASS rq5_engine_performance: booktabs without vertical rules
+PASS ch4_class_distribution: exact plotted data CSV round-trip
+PASS ch4_engine_distribution: exact plotted data CSV round-trip
+PASS RQ1 performance bars equal stored means
+PASS rq1_category_performance: exact plotted data CSV round-trip
+PASS rq1_category_importance: bars equal stored importance means
+PASS rq1_category_importance: exact plotted data CSV round-trip
+PASS rq4_top15_features: bars equal stored importance means
+PASS rq4_top15_features: exact plotted data CSV round-trip
+PASS rq4_all_feature_groups: bars equal stored importance means
+PASS rq4_all_feature_groups: exact plotted data CSV round-trip
+PASS RQ5 heatmap has identical 15 features for all three engines
+PASS RQ5 heatmap cells equal stored engine importances
+PASS rq5_engine_importance_heatmap: exact plotted data CSV round-trip
+PASS rf_test_confusion_matrix: exact plotted data CSV round-trip
+PASS EDA numeric features exactly match 36 final noncategorical predictors
+PASS Raw data with existing cleaning reproduces stored final engine and Top-5 counts
+PASS EDA histogram https: bins cover all nonmissing observations
+PASS EDA histogram robots_txt: bins cover all nonmissing observations
+PASS EDA histogram sitemap: bins cover all nonmissing observations
+PASS EDA histogram viewport: bins cover all nonmissing observations
+PASS EDA histogram wordpress: bins cover all nonmissing observations
+PASS EDA histogram h1_present: bins cover all nonmissing observations
+PASS EDA histogram canonical_present: bins cover all nonmissing observations
+PASS EDA histogram log_external_link_count: bins cover all nonmissing observations
+PASS EDA histogram log_internal_link_count: bins cover all nonmissing observations
+PASS eda_final_distributions_1: exact plotted data CSV round-trip
+PASS EDA histogram log_nofollow: bins cover all nonmissing observations
+PASS EDA histogram log_loading_time: bins cover all nonmissing observations
+PASS EDA histogram log_url_length: bins cover all nonmissing observations
+PASS EDA histogram content_length_score: bins cover all nonmissing observations
+PASS EDA histogram link_quality_score: bins cover all nonmissing observations
+PASS EDA histogram navigation_score: bins cover all nonmissing observations
+PASS EDA histogram analytics_tool_count: bins cover all nonmissing observations
+PASS EDA histogram ads_tool_count: bins cover all nonmissing observations
+PASS EDA histogram seo_tool_count: bins cover all nonmissing observations
+PASS eda_final_distributions_2: exact plotted data CSV round-trip
+PASS EDA histogram micros_count: bins cover all nonmissing observations
+PASS EDA histogram has_json_ld: bins cover all nonmissing observations
+PASS EDA histogram has_schema_org: bins cover all nonmissing observations
+PASS EDA histogram has_rel_license: bins cover all nonmissing observations
+PASS EDA histogram url_path_depth: bins cover all nonmissing observations
+PASS EDA histogram url_parameter_count: bins cover all nonmissing observations
+PASS EDA histogram url_digit_count: bins cover all nonmissing observations
+PASS EDA histogram url_slug_length: bins cover all nonmissing observations
+PASS EDA histogram url_is_homepage: bins cover all nonmissing observations
+PASS eda_final_distributions_3: exact plotted data CSV round-trip
+PASS EDA histogram is_social_platform: bins cover all nonmissing observations
+PASS EDA histogram page_title_length: bins cover all nonmissing observations
+PASS EDA histogram meta_description_length: bins cover all nonmissing observations
+PASS EDA histogram keyword_in_url: bins cover all nonmissing observations
+PASS EDA histogram keyword_in_title: bins cover all nonmissing observations
+PASS EDA histogram keyword_in_description: bins cover all nonmissing observations
+PASS EDA histogram keyword_in_headers: bins cover all nonmissing observations
+PASS EDA histogram og_tag_count: bins cover all nonmissing observations
+PASS EDA histogram twitter_tag_count: bins cover all nonmissing observations
+PASS eda_final_distributions_4: exact plotted data CSV round-trip
+PASS eda_final_pearson_correlations: exact plotted data CSV round-trip
+PASS eda_final_spearman_correlations: exact plotted data CSV round-trip
+PASS eda_final_feature_target_differences: exact plotted data CSV round-trip
+PASS eda_final_results_per_query: exact plotted data CSV round-trip
+PASS figures/ch4_class_distribution: PNG is 300 DPI
+PASS figures/ch4_class_distribution: PDF uses vector marks without raster image objects
+PASS figures/ch4_engine_distribution: PNG is 300 DPI
+PASS figures/ch4_engine_distribution: PDF uses vector marks without raster image objects
+PASS figures/rq1_category_performance: PNG is 300 DPI
+PASS figures/rq1_category_performance: PDF uses vector marks without raster image objects
+PASS figures/rq1_category_importance: PNG is 300 DPI
+PASS figures/rq1_category_importance: PDF uses vector marks without raster image objects
+PASS figures/rq4_top15_features: PNG is 300 DPI
+PASS figures/rq4_top15_features: PDF uses vector marks without raster image objects
+PASS figures/rq4_all_feature_groups: PNG is 300 DPI
+PASS figures/rq4_all_feature_groups: PDF uses vector marks without raster image objects
+PASS figures/rq5_engine_importance_heatmap: PNG is 300 DPI
+PASS figures/rq5_engine_importance_heatmap: PDF uses vector marks without raster image objects
+PASS figures/rf_test_confusion_matrix: PNG is 300 DPI
+PASS figures/rf_test_confusion_matrix: PDF uses vector marks without raster image objects
+PASS figures/eda_final_distributions_1: PNG is 300 DPI
+PASS figures/eda_final_distributions_1: PDF uses vector marks without raster image objects
+PASS figures/eda_final_distributions_2: PNG is 300 DPI
+PASS figures/eda_final_distributions_2: PDF uses vector marks without raster image objects
+PASS figures/eda_final_distributions_3: PNG is 300 DPI
+PASS figures/eda_final_distributions_3: PDF uses vector marks without raster image objects
+PASS figures/eda_final_distributions_4: PNG is 300 DPI
+PASS figures/eda_final_distributions_4: PDF uses vector marks without raster image objects
+PASS figures/eda_final_pearson_correlations: PNG is 300 DPI
+PASS figures/eda_final_pearson_correlations: PDF uses vector marks without raster image objects
+PASS figures/eda_final_spearman_correlations: PNG is 300 DPI
+PASS figures/eda_final_spearman_correlations: PDF uses vector marks without raster image objects
+PASS figures/eda_final_feature_target_differences: PNG is 300 DPI
+PASS figures/eda_final_feature_target_differences: PDF uses vector marks without raster image objects
+PASS figures/eda_final_results_per_query: PNG is 300 DPI
+PASS figures/eda_final_results_per_query: PDF uses vector marks without raster image objects
+PASS Source unchanged: outputs\final_model\final_summary.json
+PASS Source unchanged: outputs\final_model\locked_parameters.json
+PASS Source unchanged: outputs\final_model\feature_groups.json
+PASS Source unchanged: outputs\final_model\final_feature_list.csv
+PASS Source unchanged: outputs\final_model\transformed_feature_names.csv
+PASS Source unchanged: outputs\final_model\model_comparison_cv.csv
+PASS Source unchanged: outputs\final_model\model_comparison_cv_folds.csv
+PASS Source unchanged: outputs\final_model\test_confusion_matrix.csv
+PASS Source unchanged: outputs\final_model\test_metrics_by_searchengine.csv
+PASS Source unchanged: outputs\final_model\test_predictions.csv
+PASS Source unchanged: eda\tables\dataset_overview.csv
+PASS Source unchanged: outputs\research_questions\rq1_category_performance.csv
+PASS Source unchanged: outputs\research_questions\rq1_category_importance.csv
+PASS Source unchanged: outputs\research_questions\rq2_predictive_performance.csv
+PASS Source unchanged: outputs\research_questions\rq3_model_comparison.csv
+PASS Source unchanged: outputs\research_questions\rq4_feature_importance.csv
+PASS Source unchanged: outputs\research_questions\rq4_feature_group_importance.csv
+PASS Source unchanged: outputs\research_questions\rq4_searchengine_prevalence.csv
+PASS Source unchanged: outputs\research_questions\rq5_performance_by_engine.csv
+PASS Source unchanged: outputs\research_questions\rq5_feature_importance_by_engine.csv
+PASS Source unchanged: outputs\final_model\tuning\rf_tuning_results.csv
+PASS Source unchanged: outputs\final_model\tuning\xgb_tuning_results.csv
+PASS Source unchanged: outputs\research_questions\rq1_category_importance_detail.csv
+PASS Source unchanged: outputs\research_questions\rq4_feature_importance_detail.csv
+PASS Source unchanged: outputs\research_questions\rq4_feature_group_importance_detail.csv
+PASS Source unchanged: outputs\research_questions\rq5_feature_importance_by_engine_detail.csv
+PASS Source unchanged: outputs\research_questions\rq5_performance_by_engine_folds.csv
+PASS Source unchanged: main.py
+PASS Source unchanged: src\eda.py
+PASS Source unchanged: rq_analysis.py
+PASS Source unchanged: data\RAT_Search_Results_Trends_SEO_2025.csv
